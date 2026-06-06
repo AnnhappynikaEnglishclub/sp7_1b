@@ -6,14 +6,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f0c29">
-<title> Better Safe Than Sorry — Vocabulary Game</title>
+<title>🔒 Better Safe Than Sorry — Vocabulary Game</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-html,body{overscroll-behavior:none;touch-action:manipulation}
-body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;min-height:100dvh;color:#fff;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-.layout{display:flex;min-height:100vh;min-height:100dvh}
-.sidebar{position:fixed;top:0;left:0;width:270px;height:100vh;height:100dvh;background:rgba(15,12,41,0.96);border-right:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(20px);display:flex;flex-direction:column;z-index:50;overflow-y:auto;padding-top:env(safe-area-inset-top)}
+html,body{overscroll-behavior:none;touch-action:manipulation;height:100%;height:100dvh}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+/* DESKTOP LAYOUT */
+.layout{display:flex;height:100%;height:100dvh}
+.sidebar{position:fixed;top:0;left:0;width:270px;height:100%;height:100dvh;background:rgba(15,12,41,0.96);border-right:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(20px);display:flex;flex-direction:column;z-index:50;overflow-y:auto;padding-top:env(safe-area-inset-top)}
 .sidebar-header{padding:24px 20px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.08)}
 .sidebar-header h1{font-size:1.2em;font-weight:900;background:linear-gradient(135deg,#f093fb,#f5576c,#ffd200);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .sidebar-header .sub{font-size:0.78em;color:#a0a0c0;margin-top:4px}
@@ -28,7 +30,35 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .nav-btn.active{background:linear-gradient(135deg,rgba(240,147,251,0.18),rgba(245,87,108,0.12));color:#fff;border:1px solid rgba(240,147,251,0.25)}
 .nav-btn .nav-icon{font-size:1.3em;width:30px;text-align:center}
 .nav-btn .nav-num{font-size:0.78em;color:#4ade80;margin-left:auto;font-weight:600}
-.main-content{margin-left:270px;flex:1;padding:28px 36px;max-width:calc(100vw - 270px);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.main-content{margin-left:270px;flex:1;height:100%;height:100dvh;overflow-y:auto;padding:28px 36px}
+
+/* MOBILE LAYOUT */
+.mobile-header{display:none;position:fixed;top:0;left:0;right:0;height:calc(50px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(15,12,41,0.98);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);z-index:100;align-items:center;justify-content:center}
+.mobile-header h1{font-size:1em;font-weight:900;background:linear-gradient(135deg,#f093fb,#f5576c,#ffd200);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.mobile-header .stats{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:8px;font-size:0.75em}
+.mobile-header .stats .stat{display:flex;align-items:center;gap:3px}
+
+.mobile-tabbar{display:none;position:fixed;bottom:0;left:0;right:0;height:calc(65px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(15,12,41,0.98);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.08);z-index:100}
+.tabbar-scroll{display:flex;overflow-x:auto;height:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabbar-scroll::-webkit-scrollbar{display:none}
+.tab-btn{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;border:none;color:#8888aa;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.7em;cursor:pointer;transition:all 0.3s;padding:8px 4px;position:relative}
+.tab-btn:active{transform:scale(0.95)}
+.tab-btn.active{color:#fff}
+.tab-btn.active::before{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;background:linear-gradient(90deg,#f093fb,#f5576c);border-radius:0 0 3px 3px}
+.tab-btn .tab-icon{font-size:1.4em}
+.tab-btn .tab-num{font-size:0.7em;color:#4ade80;margin-top:2px}
+
+.mobile-content{display:none;flex:1;height:100%;height:100dvh;overflow-y:auto;padding:calc(50px + env(safe-area-inset-top)) 16px calc(65px + env(safe-area-inset-bottom)) 16px}
+
+@media(max-width:850px){
+  .sidebar{display:none}
+  .main-content{display:none}
+  .mobile-header{display:flex}
+  .mobile-tabbar{display:block}
+  .mobile-content{display:block}
+}
+
+/* GAME STYLES */
 .task-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px}
 .task-title{font-size:1.8em;font-weight:900}
 .task-score{font-weight:700;color:#4ade80;font-size:1.1em}
@@ -111,7 +141,6 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .odd-card{flex:1;min-width:180px;max-width:240px;background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.1);border-radius:18px;padding:16px;text-align:center;cursor:pointer;transition:all 0.3s}
 .odd-card:active{transform:scale(0.97)}
 .odd-card .odd-img{width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,0.05)}
-.odd-card .odd-emoji{font-size:3em;margin-bottom:12px}
 .odd-card .odd-word{font-weight:800;font-size:1.05em;margin-bottom:6px;word-break:break-word;line-height:1.2}
 .odd-card .odd-trans{font-size:0.82em;color:#a0a0c0;word-break:break-word;line-height:1.3}
 .odd-card.sel{border-color:#4ade80;background:rgba(74,222,128,0.18)}
@@ -137,7 +166,7 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .hint-btn{padding:12px 18px;background:rgba(255,210,0,0.12);border:1px solid rgba(255,210,0,0.3);border-radius:12px;color:#ffd200;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.92em;cursor:pointer;transition:all 0.3s;min-height:48px;display:flex;align-items:center}
 .hint-btn:active{transform:scale(0.95);background:rgba(255,210,0,0.25)}
 .hint-display{font-size:1.4em;font-weight:800;color:#ffd200;letter-spacing:5px;margin:10px 0;min-height:36px}
-.res-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeUp 0.3s;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.res-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:200;animation:fadeUp 0.3s;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .res-card{background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid rgba(255,255,255,0.13);border-radius:24px;padding:40px;text-align:center;max-width:420px;width:90%;animation:scaleIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
 @keyframes scaleIn{from{transform:scale(0.85);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -150,10 +179,10 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .btn-p:active{transform:scale(0.96)}
 .btn-s{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:14px;color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.95em;cursor:pointer;transition:all 0.3s;margin:6px;min-height:48px}
 .btn-s:active{transform:scale(0.96);background:rgba(255,255,255,0.16)}
-.confetti-box{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:200}
+.confetti-box{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:300}
 .conf-p{position:absolute;width:8px;height:8px;border-radius:2px;animation:confFall linear forwards}
 @keyframes confFall{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
-.streak-el{position:fixed;top:calc(18px + env(safe-area-inset-top));right:18px;background:rgba(255,210,0,0.18);border:2px solid #ffd200;border-radius:14px;padding:7px 14px;font-weight:800;font-size:1.1em;color:#ffd200;z-index:60;display:none;animation:bounceIn 0.4s}
+.streak-el{position:fixed;top:calc(60px + env(safe-area-inset-top));right:12px;background:rgba(255,210,0,0.18);border:2px solid #ffd200;border-radius:14px;padding:7px 14px;font-weight:800;font-size:1em;color:#ffd200;z-index:150;display:none;animation:bounceIn 0.4s}
 @keyframes bounceIn{0%{transform:scale(0)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
 .particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
 .particle{position:absolute;animation:floatUp linear infinite;opacity:0.2}
@@ -166,21 +195,7 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 .bingo-counter-bar .bc-fill{height:100%;background:linear-gradient(90deg,#4ade80,#22d3ee);border-radius:10px;transition:width 0.5s}
 
 @media(max-width:850px){
-  .layout{flex-direction:column}
-  .sidebar{position:fixed;width:100%;height:auto;max-height:44vh;top:0;bottom:auto;left:0;right:0;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);border-radius:0 0 20px 20px;z-index:100;overflow-y:auto;padding-top:env(safe-area-inset-top)}
-  .sidebar-header{padding:12px 16px 8px}
-  .sidebar-header h1{font-size:1em}
-  .sidebar-header .sub{font-size:0.7em}
-  .sidebar-stats{padding:8px 16px;font-size:0.8em;gap:8px}
-  .sidebar-stats .stat{flex:1;justify-content:center}
-  .xp-bar-side{margin:0 16px 8px}
-  .sidebar-nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .sidebar-nav::-webkit-scrollbar{display:none}
-  .nav-btn{padding:10px 14px;font-size:0.82em;gap:6px;min-width:auto;white-space:nowrap;flex-shrink:0}
-  .nav-btn .nav-icon{font-size:1.1em;width:22px}
-  .nav-btn .nav-num{display:none}
-  .main-content{margin-left:0;margin-top:44vh;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-  .task-title{font-size:1.4em}
+  .task-title{font-size:1.5em}
   .task-score{font-size:0.95em}
   .quiz-opts{grid-template-columns:1fr}
   .quiz-opt{padding:16px;font-size:1em;min-height:56px}
@@ -223,8 +238,6 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
 }
 
 @media(max-width:400px){
-  .sidebar-nav{gap:4px;padding:6px}
-  .nav-btn{padding:8px 10px;font-size:0.78em}
   .fc-grid{grid-template-columns:1fr 1fr;gap:10px}
   .fc-card{height:230px}
   .fc-front .fc-img,.fc-back .fc-img{height:100px}
@@ -235,18 +248,40 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#0f0c29,#
   .uns-slot,.uns-let{width:40px;height:40px;font-size:1.1em;min-width:40px;min-height:40px}
 }
 
-@media(min-width:851px){
-  .main-content{padding-bottom:28px}
-}
-
-.fc-card,.quiz-opt,.match-item,.bingo-cell,.fl-word,.ws-cell,.odd-card,.uns-slot,.uns-let,.hint-btn,.btn-p,.btn-s,.nav-btn{user-select:none;-webkit-user-select:none}
+.fc-card,.quiz-opt,.match-item,.bingo-cell,.fl-word,.ws-cell,.odd-card,.uns-slot,.uns-let,.hint-btn,.btn-p,.btn-s,.nav-btn,.tab-btn{user-select:none;-webkit-user-select:none}
 html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
 <div class="particles" id="particles"></div>
 <div class="streak-el" id="streakEl">🔥 <span id="streakN">0</span></div>
+
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+  <h1>🔒 Better Safe Than Sorry</h1>
+  <div class="stats">
+    <div class="stat"><span class="level-badge">LVL <span id="lvlN">1</span></span></div>
+    <div class="stat">⭐<span id="xpN">0</span></div>
+  </div>
+</div>
+
+<!-- MOBILE TAB BAR -->
+<div class="mobile-tabbar">
+  <div class="tabbar-scroll">
+    <button class="tab-btn active" onclick="showTask('flashcards',this)"><span class="tab-icon">🃏</span><span>Flash</span><span class="tab-num" id="n-flashcards">0</span></button>
+    <button class="tab-btn" onclick="showTask('quiz',this)"><span class="tab-icon">❓</span><span>Quiz</span><span class="tab-num" id="n-quiz">0</span></button>
+    <button class="tab-btn" onclick="showTask('match',this)"><span class="tab-icon"></span><span>Match</span><span class="tab-num" id="n-match">0</span></button>
+    <button class="tab-btn" onclick="showTask('bingo',this)"><span class="tab-icon">🎱</span><span>Bingo</span><span class="tab-num" id="n-bingo">0</span></button>
+    <button class="tab-btn" onclick="showTask('flashlight',this)"><span class="tab-icon">🔦</span><span>Light</span><span class="tab-num" id="n-flashlight">0</span></button>
+    <button class="tab-btn" onclick="showTask('wordsearch',this)"><span class="tab-icon"></span><span>Search</span><span class="tab-num" id="n-wordsearch">0</span></button>
+    <button class="tab-btn" onclick="showTask('oddone',this)"><span class="tab-icon">🎯</span><span>Odd</span><span class="tab-num" id="n-oddone">0</span></button>
+    <button class="tab-btn" onclick="showTask('unscramble',this)"><span class="tab-icon">🧩</span><span>Scram</span><span class="tab-num" id="n-unscramble">0</span></button>
+    <button class="tab-btn" onclick="showTask('write',this)"><span class="tab-icon">✏️</span><span>Write</span><span class="tab-num" id="n-write">0</span></button>
+  </div>
+</div>
+
 <div class="layout">
+  <!-- DESKTOP SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-header">
       <h1>🔒 Better Safe Than Sorry</h1>
@@ -260,18 +295,24 @@ html{scroll-behavior:smooth}
     <div class="xp-bar-side"><div class="xp-fill-side" id="xpFill" style="width:0%"></div></div>
     <nav class="sidebar-nav" id="sidebarNav">
       <button class="nav-btn active" onclick="showTask('flashcards',this)"><span class="nav-icon">🃏</span><span>Flashcards</span><span class="nav-num" id="n-flashcards">0</span></button>
-      <button class="nav-btn" onclick="showTask('quiz',this)"><span class="nav-icon">❓</span><span>Quiz</span><span class="nav-num" id="n-quiz">0</span></button>
+      <button class="nav-btn" onclick="showTask('quiz',this)"><span class="nav-icon"></span><span>Quiz</span><span class="nav-num" id="n-quiz">0</span></button>
       <button class="nav-btn" onclick="showTask('match',this)"><span class="nav-icon"></span><span>Match</span><span class="nav-num" id="n-match">0</span></button>
       <button class="nav-btn" onclick="showTask('bingo',this)"><span class="nav-icon">🎱</span><span>Bingo</span><span class="nav-num" id="n-bingo">0</span></button>
       <button class="nav-btn" onclick="showTask('flashlight',this)"><span class="nav-icon">🔦</span><span>Flashlight</span><span class="nav-num" id="n-flashlight">0</span></button>
-      <button class="nav-btn" onclick="showTask('wordsearch',this)"><span class="nav-icon"></span><span>Search</span><span class="nav-num" id="n-wordsearch">0</span></button>
-      <button class="nav-btn" onclick="showTask('oddone',this)"><span class="nav-icon">🎯</span><span>Odd One</span><span class="nav-num" id="n-oddone">0</span></button>
-      <button class="nav-btn" onclick="showTask('unscramble',this)"><span class="nav-icon">🧩</span><span>Scramble</span><span class="nav-num" id="n-unscramble">0</span></button>
+      <button class="nav-btn" onclick="showTask('wordsearch',this)"><span class="nav-icon">🔍</span><span>Search</span><span class="nav-num" id="n-wordsearch">0</span></button>
+      <button class="nav-btn" onclick="showTask('oddone',this)"><span class="nav-icon"></span><span>Odd One</span><span class="nav-num" id="n-oddone">0</span></button>
+      <button class="nav-btn" onclick="showTask('unscramble',this)"><span class="nav-icon"></span><span>Scramble</span><span class="nav-num" id="n-unscramble">0</span></button>
       <button class="nav-btn" onclick="showTask('write',this)"><span class="nav-icon">✏️</span><span>Write</span><span class="nav-num" id="n-write">0</span></button>
     </nav>
   </aside>
+  
+  <!-- DESKTOP CONTENT -->
   <main class="main-content"><div id="taskContainer"></div></main>
+  
+  <!-- MOBILE CONTENT -->
+  <main class="mobile-content"><div id="taskContainerMobile"></div></main>
 </div>
+
 <script>
 const W=[
 {e:"alarm system",t:"(n)",r:"сигнализация",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/14e99301e-6a02-49cd-bcce-842479141fbb.png"},
@@ -280,7 +321,7 @@ const W=[
 {e:"danger",t:"(n)",r:"опасность",em:"⚠️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/10aa3f259-48b4-4607-a4e2-c635ee7a1a1a.png"},
 {e:"door chain",t:"(n)",r:"дверная цепочка",em:"⛓️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1899c1921-a505-4f46-9823-d28c4c7f2c50.png"},
 {e:"identification (= ID)",t:"(n)",r:"удостоверение личности",em:"🪪",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1ee9f6891-dbba-4a9a-9569-c49ad22c3298.png"},
-{e:"install",t:"(v)",r:"устанавливать",em:"🔧",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1005c7eeb-6e6b-489f-a698-27e75a0fab8a.png"},
+{e:"install",t:"(v)",r:"устанавливать",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1005c7eeb-6e6b-489f-a698-27e75a0fab8a.png"},
 {e:"leaflet",t:"(n)",r:"листовка",em:"📄",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/16cfe3cd9-cf7a-411e-bd9c-e137bcefaa0b.png"},
 {e:"peephole",t:"(n)",r:"глазок (в двери)",em:"️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/16478172a-3bce-41b2-91e2-c29a4aac74af.png"},
 {e:"protect",t:"(v)",r:"защищать",em:"🛡️",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/16d30dd80-a511-46c3-a0dd-c41ab1fee692.png"},
@@ -291,13 +332,13 @@ const W=[
 {e:"valuables",t:"(n pl)",r:"ценности",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1380b28ef-6f36-4831-a84c-8b7816648520.png"},
 {e:"hand over",t:"(phr v)",r:"передавать из рук в руки",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/11a680ee9-34e9-4cbb-86ba-cc40659d406e.png"},
 {e:"run after",t:"(phr v)",r:"бежать за, преследовать",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1732ade73-cccb-458a-8587-790b4cad92b9.png"},
-{e:"run into",t:"(phr v)",r:"сталкиваться, наталкиваться",em:"💥",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1d911a1cd-d682-41bd-92dc-8906595bdb82.png"},
+{e:"run into",t:"(phr v)",r:"сталкиваться, наталкиваться",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1d911a1cd-d682-41bd-92dc-8906595bdb82.png"},
 {e:"run out of",t:"(phr v)",r:"истощить свой запас чего-либо",em:"🪫",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/19cdd128e-a063-45c5-9014-e5ba87ab07bf.png"},
 {e:"switch on/off",t:"(phr v)",r:"включать/выключать",em:"🔘",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/103ec920b-d56c-97a9-9695-d3c00e409d45.png"},
 {e:"turn on/off",t:"(phr v)",r:"включать/выключать",em:"💡",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/17838b16a-0476-4d87-bcca-b26c80615ae0.png"},
 {e:"better safe than sorry",t:"(phr)",r:"бережёного бог бережёт",em:"🔐",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1f313605e-c15a-49ef-843d-61086d381363.png"},
 {e:"dusk to dawn",t:"(phr)",r:"от зари до зари, от восхода до заката",em:"🌅",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/11bdf9f23-d2df-94fa-9a16-cc99bd8b55ac.png"},
-{e:"How about ... + ing",t:"(phr)",r:"Как насчёт ...",em:"💭",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1e8dbd2d1-80f0-47e7-91bb-6bcc05840a63.png"},
+{e:"How about ... + ing",t:"(phr)",r:"Как насчёт ...",em:"",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/1e8dbd2d1-80f0-47e7-91bb-6bcc05840a63.png"},
 {e:"I think/don't think you should ...",t:"(phr)",r:"Я думаю/не думаю, что тебе стоит ...",em:"🤔",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/159674bb7-6b85-4c95-bab1-1e560d21ab46.png"},
 {e:"Why don't you ...?",t:"(phr)",r:"Почему бы тебе не ...?",em:"❓",img:"https://image.qwenlm.ai/public_source/8cf2e3fd-a406-4784-beae-3b3de96e1252/101129c87-985f-485c-b244-d915fd47e4db.png"}
 ];
@@ -306,19 +347,19 @@ const ODD_GROUPS=[
   {name:"📝 Существительные vs глаголы",
    main:["alarm system","burglar","crime","danger","door chain","identification (= ID)","leaflet","peephole","stranger","valuables"],
    odd:["install","protect","rob","shoplift","steal"]},
-  {name:" Глаголы vs существительные",
+  {name:"⚡ Глаголы vs существительные",
    main:["install","protect","rob","shoplift","steal"],
    odd:["alarm system","burglar","crime","danger","door chain","leaflet","peephole","stranger"]},
-  {name:" Фразовые глаголы vs обычные глаголы",
+  {name:"🔄 Фразовые глаголы vs обычные глаголы",
    main:["hand over","run after","run into","run out of","switch on/off","turn on/off"],
    odd:["install","protect","rob","shoplift","steal"]},
   {name:"🚨 Преступления vs защита",
    main:["burglar","crime","rob","shoplift","steal"],
    odd:["alarm system","door chain","peephole","protect","identification (= ID)"]},
-  {name:"💬 Фразы vs отдельные слова",
+  {name:" Фразы vs отдельные слова",
    main:["better safe than sorry","dusk to dawn","How about ... + ing","I think/don't think you should ...","Why don't you ...?"],
    odd:["alarm system","burglar","crime","danger","leaflet","stranger"]},
-  {name:"🏠 Связанные с домом vs абстрактные",
+  {name:" Связанные с домом vs абстрактные",
    main:["alarm system","door chain","peephole","install","leaflet"],
    odd:["crime","danger","stranger","valuables","burglar"]},
   {name:"🏃 Run-фразы vs другие фразы",
@@ -390,13 +431,14 @@ function playErrorSound(){
 (function(){const c=document.getElementById('particles');const em=['🔒','🚨','🛡️','⚠️','','💎','👁️','','🏃','️'];for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.textContent=em[Math.floor(Math.random()*em.length)];p.style.left=Math.random()*100+'%';p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=Math.random()*10+'s';p.style.fontSize=(18+Math.random()*20)+'px';c.appendChild(p)}})();
 
 function showTask(task,btn){
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn,.tab-btn').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
   G.currentTask=task;
-  const container=document.getElementById('taskContainer');
+  const isMobile=window.innerWidth<=850;
+  const container=isMobile?document.getElementById('taskContainerMobile'):document.getElementById('taskContainer');
   const initers={flashcards:initFlashcards,quiz:initQuiz,match:initMatch,bingo:initBingo,flashlight:initFlashlight,wordsearch:initWordSearch,oddone:initOddOne,unscramble:initUnscramble,write:initWrite};
   if(initers[task])initers[task](container);
-  window.scrollTo({top:0,behavior:'smooth'});
+  container.scrollTop=0;
 }
 
 /* ===== 1. FLASHCARDS ===== */
@@ -519,7 +561,7 @@ function initBingo(container){
   }).join('');
 
   container.innerHTML=`
-    <div class="task-header"><div class="task-title">🎱 Bingo</div><div class="task-score" id="bSc">0 / 25</div></div>
+    <div class="task-header"><div class="task-title"> Bingo</div><div class="task-score" id="bSc">0 / 25</div></div>
     <div class="bingo-layout">
       <div class="bingo-caller-panel">
         <div style="font-weight:700;margin-bottom:8px;font-size:1.1em">🔊 Слушай слово!</div>
@@ -601,7 +643,7 @@ function initFlashlight(container){
     const displayWords=sh([w,...sh(W.filter(x=>x.e!==w.e)).slice(0,19)]);
     const wordsHtml=displayWords.map((dw)=>`<span class="fl-word" data-word="${dw.e.replace(/"/g,'&quot;')}" onclick="flWordClick(this,'${dw.e.replace(/'/g,"\\'")}','${w.e.replace(/'/g,"\\'")}')">${dw.e}</span>`).join('');
     container.innerHTML=`
-      <div class="task-header"><div class="task-title">🔦 Flashlight</div><div class="task-score">${idx}/26</div></div>
+      <div class="task-header"><div class="task-title"> Flashlight</div><div class="task-score">${idx}/26</div></div>
       <div class="fl-container" id="flOv" onmousemove="flMove(event)" ontouchmove="flMoveT(event)">
         <div class="fl-words">${wordsHtml}</div>
         <div class="fl-light" id="flLt" style="display:none"></div>
@@ -710,7 +752,7 @@ function initUnscramble(container){
       }
     }
     container.innerHTML=`
-      <div class="task-header"><div class="task-title"> Unscramble</div><div class="task-score">${idx}/26</div></div>
+      <div class="task-header"><div class="task-title">🧩 Unscramble</div><div class="task-score">${idx}/26</div></div>
       <div class="quiz-card">
         <div style="font-size:1.2em;font-weight:700;color:#a0a0c0;margin-bottom:8px">Составь английское слово/фразу:</div>
         <div class="uns-target">${targetDisplay}</div>
@@ -803,6 +845,8 @@ function initWrite(container){
 }
 
 updUI();
+if(window.innerWidth<=850){showTask('flashcards',document.querySelector('.tab-btn'))}
+else{showTask('flashcards',document.querySelector('.nav-btn'))}
 </script>
 </body>
 </html>
